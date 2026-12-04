@@ -27,10 +27,29 @@ class MiHojaDeVida extends StatelessWidget {
 class PantallaPrincipal extends StatelessWidget {
   const PantallaPrincipal({super.key});
 
-  // Colores de la aplicación
+  // Colores originales
   static const Color turquesa = Color(0xFF19C9C9);
   static const Color fondo = Color(0xFFFFF5FC);
   static const Color texto = Color(0xFF405568);
+
+  // Método para abrir una nueva pantalla
+  void abrirSeccion(
+    BuildContext context,
+    String titulo,
+    IconData icono,
+    List<String> contenido,
+  ) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => PantallaSeccion(
+          titulo: titulo,
+          icono: icono,
+          contenido: contenido,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -107,10 +126,11 @@ class PantallaPrincipal extends StatelessWidget {
                 const SizedBox(height: 25),
 
                 // Información personal
-                seccion(
-                  titulo: 'Información Personal',
-                  icono: Icons.person,
-                  contenido: const [
+                botonSeccion(
+                  context,
+                  'Información Personal',
+                  Icons.person,
+                  const [
                     'Nombre: Melany Tatiana Mena Muñoz',
                     'Ciudad: Cali, Colombia',
                     'Teléfono: 3042814315',
@@ -119,10 +139,11 @@ class PantallaPrincipal extends StatelessWidget {
                 ),
 
                 // Formación académica
-                seccion(
-                  titulo: 'Formación Académica',
-                  icono: Icons.school,
-                  contenido: const [
+                botonSeccion(
+                  context,
+                  'Formación Académica',
+                  Icons.school,
+                  const [
                     'Programa: Ingeniería de Sistemas',
                     'Institución: Universidad Antonio José Camacho',
                     'Nivel académico: Séptimo semestre',
@@ -130,10 +151,11 @@ class PantallaPrincipal extends StatelessWidget {
                 ),
 
                 // Experiencia laboral
-                seccion(
-                  titulo: 'Experiencia Laboral',
-                  icono: Icons.work,
-                  contenido: const [
+                botonSeccion(
+                  context,
+                  'Experiencia Laboral',
+                  Icons.work,
+                  const [
                     'Practicante de Ingeniería de Sistemas',
                     'Asesorías Ambientales Marítimas Industriales',
                     'Monitora Académica',
@@ -146,10 +168,11 @@ class PantallaPrincipal extends StatelessWidget {
                 ),
 
                 // Habilidades
-                seccion(
-                  titulo: 'Habilidades',
-                  icono: Icons.star,
-                  contenido: const [
+                botonSeccion(
+                  context,
+                  'Habilidades',
+                  Icons.star,
+                  const [
                     'Liderazgo',
                     'Proactividad',
                     'Creatividad',
@@ -179,105 +202,221 @@ class PantallaPrincipal extends StatelessWidget {
     );
   }
 
-  // Método para crear las secciones desplegables
-  
-// Método para crear las secciones desplegables
-Widget seccion({
-  required String titulo,
-  required IconData icono,
-  required List<String> contenido,
-}) {
-  return Container(
-    width: double.infinity,
-    margin: const EdgeInsets.only(bottom: 10),
+  // Botón que dirige a otra pantalla
+  Widget botonSeccion(
+    BuildContext context,
+    String titulo,
+    IconData icono,
+    List<String> contenido,
+  ) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 10),
 
-    child: Material(
-      color: turquesa,
-      borderRadius: BorderRadius.circular(15),
-      clipBehavior: Clip.antiAlias,
+      child: Material(
+        color: turquesa,
+        borderRadius: BorderRadius.circular(15),
+        clipBehavior: Clip.antiAlias,
 
-      child: Theme(
-        data: ThemeData(
-          dividerColor: Colors.transparent,
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-        ),
+        child: InkWell(
+          onTap: () {
+            abrirSeccion(context, titulo, icono, contenido);
+          },
 
-        child: ExpansionTile(
-          leading: Icon(
-            icono,
-            color: texto,
-            size: 25,
-          ),
-
-          title: Text(
-            titulo,
-            style: const TextStyle(
-              color: texto,
-              fontSize: 17,
-              fontWeight: FontWeight.w500,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 18,
+              vertical: 17,
             ),
-          ),
 
-          trailing: const Icon(
-            Icons.chevron_right,
-            color: texto,
-            size: 30,
-          ),
+            child: Row(
+              children: [
+                Icon(
+                  icono,
+                  color: texto,
+                  size: 25,
+                ),
 
-          childrenPadding: const EdgeInsets.fromLTRB(
-            18, 0, 18, 15,
-          ),
+                const SizedBox(width: 20),
 
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(14),
-
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.85),
-                borderRadius: BorderRadius.circular(10),
-              ),
-
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-
-                children: contenido.map((dato) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-
-                      children: [
-                        const Icon(
-                          Icons.circle,
-                          size: 7,
-                          color: texto,
-                        ),
-
-                        const SizedBox(width: 10),
-
-                        Expanded(
-                          child: Text(
-                            dato,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              color: Colors.black87,
-                              height: 1.4,
-                            ),
-                          ),
-                        ),
-                      ],
+                Expanded(
+                  child: Text(
+                    titulo,
+                    style: const TextStyle(
+                      color: texto,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w500,
                     ),
-                  );
-                }).toList(),
-              ),
+                  ),
+                ),
+
+                const Icon(
+                  Icons.chevron_right,
+                  color: texto,
+                  size: 30,
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
+
+// Pantalla individual para cada sección
+class PantallaSeccion extends StatelessWidget {
+  final String titulo;
+  final IconData icono;
+  final List<String> contenido;
+
+  const PantallaSeccion({
+    super.key,
+    required this.titulo,
+    required this.icono,
+    required this.contenido,
+  });
+
+  static const Color turquesa = Color(0xFF19C9C9);
+  static const Color fondo = Color(0xFFFFF5FC);
+  static const Color texto = Color(0xFF405568);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: fondo,
+
+      // Barra superior con botón para regresar
+      appBar: AppBar(
+        backgroundColor: turquesa,
+        elevation: 0,
+        title: Text(
+          titulo,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 21,
+          ),
+        ),
+      ),
+
+      // Información de la sección seleccionada
+      body: Center(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 650),
+          padding: const EdgeInsets.all(20),
+
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+
+              const SizedBox(height: 20),
+
+              // Icono de la sección
+              CircleAvatar(
+                radius: 45,
+                backgroundColor: turquesa,
+                child: Icon(
+                  icono,
+                  color: texto,
+                  size: 45,
+                ),
+              ),
+
+              const SizedBox(height: 25),
+
+              // Título
+              Text(
+                titulo,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 23,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+
+              const SizedBox(height: 25),
+
+              // Información
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(18),
+
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: contenido.map((dato) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 10,
+                          ),
+
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Icon(
+                                Icons.circle,
+                                size: 8,
+                                color: texto,
+                              ),
+
+                              const SizedBox(width: 12),
+
+                              Expanded(
+                                child: Text(
+                                  dato,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.black87,
+                                    height: 1.5,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 15),
+
+              // Botón para volver
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+
+                  icon: const Icon(Icons.arrow_back),
+
+                  label: const Text('Volver al inicio'),
+
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: turquesa,
+                    foregroundColor: texto,
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 15,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
